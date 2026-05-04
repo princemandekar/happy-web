@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Bestie! 🎉</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 50%, #fecfef 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow-x: hidden;
+        }
+
+        .container {
+            text-align: center;
+            max-width: 800px;
+            padding: 20px;
+        }
+
+        .main-photo {
+            width: 300px;
+            height: 300px;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+            margin-bottom: 30px;
+            object-fit: cover;
+            border: 8px solid #fff;
+        }
+
+        .birthday-wish {
+            font-size: 2.5em;
+            color: #d63384;
+            margin-bottom: 40px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+            font-weight: bold;
+        }
+
+        .click-here {
+            background: linear-gradient(45deg, #ff6b9d, #c44569);
+            color: white;
+            padding: 15px 40px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.3em;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(255,107,157,0.4);
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .click-here:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(255,107,157,0.6);
+        }
+
+        .photo-gallery {
+            display: none;
+            width: 100%;
+            padding: 40px 20px;
+        }
+
+        .gallery-photos {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 50px;
+        }
+
+        .gallery-photo {
+            width: 100%;
+            height: 250px;
+            border-radius: 15px;
+            object-fit: cover;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-photo:hover {
+            transform: scale(1.05);
+        }
+
+        .final-wish {
+            background: rgba(255,255,255,0.9);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            font-size: 1.8em;
+            color: #d63384;
+            font-weight: bold;
+        }
+
+        .heart {
+            color: #ff69b4;
+            font-size: 1.5em;
+            animation: heartbeat 1.5s infinite;
+        }
+
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+
+        @media (max-width: 768px) {
+            .birthday-wish {
+                font-size: 2em;
+            }
+            .main-photo {
+                width: 250px;
+                height: 250px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Main Photo - Yahan apni best photo ka URL daal dena -->
+        <img src="axu6.jpeg" 
+             alt="Bestie Photo" class="main-photo" id="mainPhoto">
+        
+        <div class="birthday-wish">
+            🎉 Happy Birthday Meri Pyaari Bestie! 🎉<br>
+            <span class="heart">💖</span> Tu Meri Zindagi Ki Sabse Khoobsurat Yaad Hai <span class="heart">💖</span>
+        </div>
+        
+        <a href="#gallery" class="click-here" onclick="showGallery()">✨ CLICK HERE TO SEE OUR MEMORIES ✨</a>
+    </div>
+
+    <div class="photo-gallery" id="gallery">
+        <div class="gallery-photos">
+            <!-- Gallery Photos - Yahan apni photos ke URLs daal dena -->
+            <img src="axu1.jpeg" class="gallery-photo" alt="Memory 1">
+            <img src="axu2.jpeg" class="gallery-photo" alt="Memory 2">
+            <img src="axu3.jpeg" class="gallery-photo" alt="Memory 3">
+            <img src="axu4.jpeg" class="gallery-photo" alt="Memory 4">
+            <img src="axu5.jpeg" class="gallery-photo" alt="Memory 5">
+            <img src="axu6.jpeg" class="gallery-photo" alt="Memory 6">
+        </div>
+        
+        <div class="final-wish">
+            💕 Happy Birthday Again Bestie! 💕<br>
+            Hamesha Saath Rehna... Love You Forever! 🥰
+        </div>
+    </div>
+
+    <script>
+        function showGallery() {
+            document.getElementById('gallery').style.display = 'block';
+            document.querySelector('.container').style.display = 'none';
+            document.body.scrollTop = 0;
+        }
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
